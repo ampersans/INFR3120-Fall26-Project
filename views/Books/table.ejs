@@ -1,10 +1,15 @@
 <!--Main content-->
 <main class="container">
     <div class="row">
-        <div class="table">
-            <h1><%= title %></h1>
-            <br>
+        <div class="col-12">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h1><%= title %></h1>
+                <a href="/add" class="btn btn-primary">Add Data</a>
+            </div>
+
             <img src="/images/logo.png" style="width: 30%; height: 30%;">
+
             <table class="booksTable">
                 <!--Header Row-->
                 <tr>
@@ -16,9 +21,10 @@
                     <th class="statusHeader" style="padding-left:50px">Status</th>
                     <th class="creationHeader" style="padding-left:10px">Created At</th>
                 </tr>
+
                 <!--Columns-->
                 <% for(let count=0;count<Books.length;count++) { %>
-                    <tr>-
+                    <tr>
                         <td class="titleData"><%= Books[count].title %></td>
                         <td class="authorData" style="padding-left:50px"><%= Books[count].author %></td>
                         <td class="ISBNData" style="padding-left:50px"><%= Books[count].isbn %></td>
@@ -37,13 +43,9 @@
                             </button>
                         </td>
                     </tr>
-                <%} %>
+                <% } %>
             </table>
+
         </div>
     </div>
-    <br>
-    <br>
-    <button>
-        <a href="/add" role="button">Add book to library</a>
-    </button>
 </main>
