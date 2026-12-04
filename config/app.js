@@ -1,7 +1,30 @@
 const express = require('express');
 const path = require('path');
+const session = require('express-session');
+const passport = require('passport');
+const passportLocal = require('passport-local');
+let corse = require('cors');
+const localStrategy = passportLocal.Strategy;
+const flash = require('connect-flash');
 
 const app = express();
+
+app.use(session({
+    secret:"Somesecret",
+    saveUninitialized:false,
+    resave:false
+}))
+
+let userModel = require('../models/user');
+let User = userModel.user;
+
+app.use(flash());
+
+passport.serializeUser(User.serializeUser());
+passport.deserializeUser(User.deserializeUser());
+
+app.use(passport.initialize());
+app.use(passport.session());
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, '../views'));
