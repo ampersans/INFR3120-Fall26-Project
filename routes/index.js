@@ -3,8 +3,8 @@ let router = express.Router();
 const mongoose = require('mongoose');
 const passport = require('passport');
 let DB = require('../config/db');
-let userModel = require('../model/user');
-let User = userModel.user;
+let userModel = require('../models/user');
+let User = userModel.User;
 
 /* GET home page. */
 router.get('/', function(req, res, next) {
@@ -18,12 +18,11 @@ router.get('/', function(req, res, next) {
 router.get('/login',(req,res,next) => {
     if(!req.user)
     {
-        res.render('Auth/login',{
-            title:'Login',
-            displayName: req.user ? req.user.displayName:'',
-            message:req.flash('loginMessage'),
-            displayName:req.user ? req.user.displayName:''
-        })
+      res.render('Auth/login',{
+          title:'Login',
+          message:req.flash('loginMessage'),
+          displayName:req.user ? req.user.displayName:''
+      })
     }
     else
     {
@@ -56,7 +55,6 @@ router.get('/register',(req,res,next) => {
     {
       res.render('Auth/register',{
           title:'Register',
-          displayName: req.user ? req.user.displayName:'',
           message:req.flash('registerMessage'),
           displayName:req.user ? req.user.displayName:''
       })

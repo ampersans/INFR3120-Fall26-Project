@@ -16,7 +16,7 @@ app.use(session({
 }))
 
 let userModel = require('../models/user');
-let User = userModel.user;
+let User = userModel.User;
 
 app.use(flash());
 
@@ -36,5 +36,6 @@ app.use(express.static(path.join(__dirname, '../public')));
 
 // Routes 
 app.use('/', require('../routes/books'));
+app.use('/', require('../routes/index'));
 
 module.exports = app;
