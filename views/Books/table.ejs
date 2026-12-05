@@ -5,7 +5,9 @@
 
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <h1><%= title %></h1>
-                <a href="/add" class="btn btn-primary">Add Data</a>
+                <% if(typeof displayName == 'string' && displayName) { %>
+                    <a href="/add" class="btn btn-primary">Add Data</a>
+                <% } %>
             </div>
 
             <img src="/images/logo.png" style="width: 30%; height: 30%;">
@@ -32,16 +34,18 @@
                         <td class="copiesData" style="padding-left:50px"><%= Books[count].copies %></td>
                         <td class="statusData" style="padding-left:50px"><%= Books[count].status %></td>
                         <td class="creationData" style="padding-left:130px"><%= Books[count].createdAt %></td>
-                        <td class="editButton">
-                            <button>
-                                <a href="/edit/<%= Books[count]._id %>">Edit</a>
-                            </button>
-                        </td>
-                        <td class="deleteButton">
-                            <button>
-                                <a href="/delete/<%= Books[count]._id %>">Delete</a>
-                            </button>
-                        </td>
+                        <% if(typeof displayName == 'string' && displayName) { %>
+                            <td class="editButton">
+                                <button>
+                                    <a href="/edit/<%= Books[count]._id %>">Edit</a>
+                                </button>
+                            </td>
+                            <td class="deleteButton">
+                                <button>
+                                    <a href="/delete/<%= Books[count]._id %>">Delete</a>
+                                </button>
+                            </td>
+                        <% } %>
                     </tr>
                 <% } %>
             </table>

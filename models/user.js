@@ -1,5 +1,7 @@
 let mongoose = require('mongoose');
+const { transformAuthInfo } = require('passport');
 let passportLocalMongoose = require('passport-local-mongoose').default;
+const { MissingPasswordError } = require('passport-local-mongoose/dist/lib/errors');
 
 let User = mongoose.Schema({
     username:

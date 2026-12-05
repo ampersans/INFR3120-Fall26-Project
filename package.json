@@ -22,6 +22,7 @@
   "homepage": "https://github.com/ampersans/INFR3120-Fall26-Project#readme",
   "dependencies": {
     "connect-flash": "^0.1.1",
+    "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "ejs": "^7.0.2",
     "express": "^5.3.0",

@@ -1,9 +1,19 @@
 const express = require('express');
 const router = express.Router();
 const mongoose = require('mongoose');
+const passport = require('passport');
+let DB = require('../config/db');
 
 // connect my router with my model
 let Book = require('../models/Book');
+function requireAuth(req,res,next)
+{
+    if(!req.isAuthenticated())
+    {
+        return res.redirect('/login');
+    }
+    next();
+}
 
 /* Read Operation */
 router.get('/',async(req,res,next) => {
@@ -11,6 +21,7 @@ router.get('/',async(req,res,next) => {
         const Books = await Book.find();
         res.render('Books/table',{
             title:'Books',
+            displayName: req.user ? req.user.displayName:'',
             Books:Books
         })
     }
@@ -26,7 +37,8 @@ router.get('/',async(req,res,next) => {
 router.get('/add',async(req,res,next)=>{
     try {
         res.render('Books/add', {
-            title: 'Add book to Database'
+            title: 'Add book to Database',
+            displayName: req.user ? req.user.displayName:''
         })
     }
     catch (err){
@@ -68,6 +80,7 @@ router.get('/edit/:id', async(req,res,next) => {
         const dataToEdit = await Book.findById(id);
         res.render('Books/edit', {
             title:'Edit book data',
+            displayName: req.user ? req.user.displayName:'',
             Book: dataToEdit
         })
     }

@@ -3,7 +3,7 @@ const path = require('path');
 const session = require('express-session');
 const passport = require('passport');
 const passportLocal = require('passport-local');
-let corse = require('cors');
+let cors = require('cors');
 const localStrategy = passportLocal.Strategy;
 const flash = require('connect-flash');
 
@@ -22,6 +22,7 @@ app.use(flash());
 
 passport.serializeUser(User.serializeUser());
 passport.deserializeUser(User.deserializeUser());
+passport.use(User.createStrategy());
 
 app.use(passport.initialize());
 app.use(passport.session());
