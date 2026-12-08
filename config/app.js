@@ -32,7 +32,12 @@ app.set('views', path.join(__dirname, '../views'));
 
 // Middleware
 app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
 app.use(express.static(path.join(__dirname, '../public')));
+
+// Angular integration
+app.use('/api', require('../routes/api'));
+app.use(require('./angular'));
 
 // Routes 
 app.use('/', require('../routes/books'));

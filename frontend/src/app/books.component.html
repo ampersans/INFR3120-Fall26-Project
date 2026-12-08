@@ -1,0 +1,50 @@
+<!--Main content-->
+<main class="container">
+    <div class="row">
+        <div class="col-12">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h1>{{ title }}</h1>
+                <ng-container *ngIf="api.loggedIn | async">
+                    <a routerLink="/add" class="btn btn-primary">Add Data</a>
+                </ng-container>
+            </div>
+
+            <img src="/images/logo.png" style="width: 30%; height: 30%;">
+
+            <p *ngIf="error">{{ error }}</p>
+            <table class="booksTable">
+                <!--Header Row-->
+                <tr>
+                    <th class="titleHeader">Title</th>
+                    <th class="authorHeader" style="padding-left:50px">Author</th>
+                    <th class="ISBNHeader" style="padding-left:50px">ISBN</th>
+                    <th class="genreHeader" style="padding-left:50px">Genre</th>
+                    <th class="copiesHeader" style="padding-left:50px">Copies</th>
+                    <th class="statusHeader" style="padding-left:50px">Status</th>
+                    <th class="creationHeader" style="padding-left:10px">Created At</th>
+                </tr>
+
+                <!--Columns-->
+                <tr *ngFor="let book of Books">
+                    <td class="titleData">{{ book.title }}</td>
+                    <td class="authorData" style="padding-left:50px">{{ book.author }}</td>
+                    <td class="ISBNData" style="padding-left:50px">{{ book.isbn }}</td>
+                    <td class="genreData" style="padding-left:50px">{{ book.genre }}</td>
+                    <td class="copiesData" style="padding-left:50px">{{ book.copies }}</td>
+                    <td class="statusData" style="padding-left:50px">{{ book.status }}</td>
+                    <td class="creationData" style="padding-left:130px">{{ book.createdAt | date:'medium' }}</td>
+
+                    <ng-container *ngIf="api.loggedIn | async">
+                        <td class="editButton">
+                            <a [routerLink]="['/edit', book._id]">Edit</a>
+                        </td>
+                        <td class="deleteButton">
+                            <button type="button" (click)="deleteBook(book._id)">Delete</button>
+                        </td>
+                    </ng-container>
+                </tr>
+            </table>
+        </div>
+    </div>
+</main>
