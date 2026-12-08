@@ -5,7 +5,7 @@ const config = require('./config/db')
 
 // Connect to MongoDB then starts server
 mongoose
-  .connect(config.URI)
+  .connect(config.MONGODB_URI)
   .then(() => {
     console.log('Connected to MongoDB');
     const port = process.env.PORT || 3000;

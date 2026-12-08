@@ -1,0 +1,359 @@
+:root {
+    --paper:       #faf6ef;
+    --paper-dark:  #f1ebdf;
+    --surface:     #ffffff;
+    --ink:         #1d1b19;
+    --ink-soft:    #5f5a53;
+    --line:        #e2dacb;
+    --accent:      #c8102e;   
+    --accent-dark: #9d0c24;
+    --success:     #2f6b4f;
+    --warning:     #b7791f;
+    --radius:      8px;
+    --shadow:      0 1px 2px rgba(29, 27, 25, .06), 0 4px 14px rgba(29, 27, 25, .06);
+    --font-body:   "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-head:   "Newsreader", Georgia, "Times New Roman", serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { min-height: 100%; }
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+app-root {
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 auto;
+    min-height: 100vh;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-head);
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+    letter-spacing: -.01em;
+}
+h1 { font-size: 2rem; margin: 0 0 1rem; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-dark); text-decoration: underline; }
+
+img { max-width: 100%; height: auto; }
+
+:focus-visible {
+    outline: 3px solid rgba(200, 16, 46, .35);
+    outline-offset: 2px;
+}
+
+
+.page {
+    flex: 1 0 auto;
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+}
+
+
+.site-nav {
+    background: var(--ink);
+    padding: .6rem 0;
+    border-bottom: 3px solid var(--accent);
+}
+
+.site-nav .navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    margin: 0;
+    padding: 0;
+    color: #fff;
+    font-family: var(--font-head);
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: .01em;
+}
+.site-nav .navbar-brand:hover { color: #fff; text-decoration: none; }
+
+.brand-logo {
+    height: 36px;
+    width: auto;
+    padding: 2px 6px;
+    background: #fff;
+    border-radius: 6px;
+}
+
+.site-nav .nav-link,
+.site-nav .btn-link {
+    padding: .4rem .9rem;
+    color: rgba(255, 255, 255, .85);
+    font-weight: 500;
+    text-decoration: none;
+    border: 0;
+    border-radius: var(--radius);
+    background: transparent;
+    transition: background-color .15s ease, color .15s ease;
+}
+.site-nav .nav-link:hover,
+.site-nav .btn-link:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, .12);
+    text-decoration: none;
+}
+
+
+.site-footer {
+    flex-shrink: 0;
+    margin-top: auto;
+    padding: 1.25rem 0;
+    background: var(--paper-dark);
+    border-top: 1px solid var(--line);
+    color: var(--ink-soft);
+    font-size: .875rem;
+    text-align: center;
+}
+
+
+.alert,
+.alter {
+    margin-bottom: 1.25rem;
+    padding: .75rem 1rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    font-size: .95rem;
+}
+.alert-success { background: #e6f2eb; border-color: #bcdcca; color: #1f4d37; }
+.alert-danger,
+.alter-danger  { background: #fbe7ea; border-color: #f0bcc4; color: #7d0b1f; }
+
+
+.btn,
+.form button,
+.booksTable button {
+    display: inline-block;
+    padding: .5rem 1.1rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    font-family: var(--font-body);
+    font-size: .95rem;
+    font-weight: 600;
+    line-height: 1.4;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color .15s ease, border-color .15s ease, transform .05s ease;
+}
+.btn:active,
+.form button:active,
+.booksTable button:active { transform: translateY(1px); }
+
+.btn:disabled,
+.form button:disabled,
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
+
+.btn-primary,
+.form button[type="submit"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+.btn-primary:hover,
+.form button[type="submit"]:hover:not(:disabled) {
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
+    color: #fff;
+}
+
+.btn-success { background: var(--success); border-color: var(--success); color: #fff; }
+.btn-success:hover { background: #245540; border-color: #245540; color: #fff; }
+
+.btn-warning { background: transparent; border-color: var(--line); color: var(--ink-soft); }
+.btn-warning:hover { background: var(--paper-dark); border-color: var(--ink-soft); color: var(--ink); }
+.form button:not([type="submit"]) {
+    background: transparent;
+    border-color: var(--line);
+    margin-left: .4rem;
+}
+.form button:not([type="submit"]) a { color: var(--ink-soft); text-decoration: none; }
+.form button:not([type="submit"]):hover { background: var(--paper-dark); }
+
+
+.form > a {
+    display: inline-block;
+    margin-left: .75rem;
+    color: var(--ink-soft);
+    font-weight: 500;
+}
+
+.form,
+fieldset { margin: 0; padding: 0; border: 0; }
+
+.form br { display: none; }
+.form .form-group { margin-bottom: 1.1rem; }
+
+fieldset.form-group { margin-bottom: .9rem; }
+
+label {
+    display: block;
+    margin-bottom: .35rem;
+    color: var(--ink);
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+label:empty { display: none; }
+
+.form-control {
+    display: block;
+    width: 100%;
+    padding: .6rem .8rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+.form-control::placeholder { color: #a39b8f; }
+.form-control:focus {
+    background: var(--surface);
+    border-color: var(--accent);
+    color: var(--ink);
+    box-shadow: 0 0 0 3px rgba(200, 16, 46, .15);
+    outline: 0;
+}
+
+
+.offset-md-3.col-md-6,
+.offset-md-4.col-md-4 {
+    padding: 1.75rem 2rem 2rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+.offset-md-4.col-md-4 { min-width: 320px; }
+.offset-md-3.col-md-6 h1,
+.offset-md-4.col-md-4 h1 { font-size: 1.6rem; }
+
+.text-right { text-align: right; }
+.form-group.text-right { margin-top: 1.25rem; }
+.form-group.text-right a { text-decoration: none; }
+
+.booksTable {
+    width: 100%;
+    margin-top: 1.5rem;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    font-size: .95rem;
+}
+
+.booksTable th,
+.booksTable td {
+    padding: .8rem 1rem !important;
+    text-align: left;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--line);
+}
+
+.booksTable th {
+    background: var(--paper-dark);
+    color: var(--ink-soft);
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.booksTable tr:last-child td { border-bottom: 0; }
+.booksTable tr:hover td { background: #fcfaf5; }
+
+.booksTable .titleData { font-family: var(--font-head); font-size: 1.05rem; font-weight: 700; }
+.booksTable .copiesData,
+.booksTable .copiesHeader { text-align: center; }
+.booksTable .creationData { white-space: nowrap; color: var(--ink-soft); }
+
+.booksTable .editButton,
+.booksTable .deleteButton { width: 1%; white-space: nowrap; }
+
+.booksTable .editButton a,
+.booksTable .editButton button,
+.booksTable .deleteButton a,
+.booksTable .deleteButton button {
+    display: inline-block;
+    padding: .3rem .8rem;
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font-size: .85rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+.booksTable .editButton button,
+.booksTable .deleteButton button { border: 0; padding: 0; }
+
+.booksTable .editButton a { color: var(--ink); }
+.booksTable .editButton a:hover { background: var(--paper-dark); border-color: var(--ink-soft); }
+
+.booksTable .deleteButton a,
+.booksTable .deleteButton button { color: var(--accent); }
+.booksTable .deleteButton a:hover { background: #fbe7ea; border-color: var(--accent); }
+
+.booksTable .deleteButton button {
+    padding: .3rem .8rem;
+    border: 1px solid var(--line);
+}
+.booksTable .deleteButton button:hover { background: #fbe7ea; border-color: var(--accent); }
+
+main > .row img[src$="logo.png"] {
+    display: block;
+    width: auto !important;
+    height: auto !important;
+    max-width: 220px;
+    margin: .5rem 0 0;
+}
+
+pre {
+    padding: 1rem;
+    background: var(--paper-dark);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--ink-soft);
+    font-size: .85rem;
+    overflow-x: auto;
+}
+
+
+@media (max-width: 767.98px) {
+    h1 { font-size: 1.6rem; }
+
+    .offset-md-3.col-md-6,
+    .offset-md-4.col-md-4 {
+        min-width: 0;
+        padding: 1.25rem;
+    }
+
+    .booksTable {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
