@@ -1,0 +1,29 @@
+<nav class="navbar navbar-expand site-nav">
+        <div class="container">
+            <a class="navbar-brand" routerLink="/">
+                <span>Book of JTA</span>
+            </a>
+            <ul class="navbar-nav ms-auto align-items-center">
+                
+                    <li class="nav-item" *ngIf="api.loggedIn | async">
+                        
+                            <button type="button" (click)="logout()" class="nav-link btn btn-link">Logout</button>
+                        
+                    </li>
+                
+                    <li class="nav-item" *ngIf="!(api.loggedIn | async)">
+                        <a class="nav-link" routerLink="/login">Login</a>
+                    </li>
+                
+            </ul>
+        </div>
+    </nav>
+<main class="container page">
+  <p *ngIf="error">{{ error }}</p>
+  <router-outlet></router-outlet>
+</main>
+<footer class="site-footer">
+        <div class="container">
+            Book of JTA &middot; INFR3120 Web and Scripting Programming &middot; Library Management System
+        </div>
+    </footer>

@@ -1,0 +1,38 @@
+<div class="container">
+    <!--Message Area-->
+    <div class="alter alter-danger" *ngIf="message.length > 0">
+        {{ message }}
+    </div>
+    <div class="row">
+        <div class="offset-md-4 col-md-4">
+            <h1>Please Login</h1>
+            <form (ngSubmit)="submit()" autocomplete="off">
+                <fieldset class="form-group">
+                    <!--username,password,displayName,email-->
+                    <label for="username"></label>
+                    <input type="text" class="form-control"
+                    name="username" [(ngModel)]="username"
+                    placeholder="Enter the username"
+                    id="username" required autofocus>
+                </fieldset>
+                <fieldset class="form-group">
+                    <!--username,password,displayName,email-->
+                    <label for="password"></label>
+                    <input type="password" class="form-control"
+                    name="password" [(ngModel)]="password"
+                    placeholder="Enter the password"
+                    id="password" required>
+                    or
+                    <a routerLink="/register">Register Here</a>
+                </fieldset>
+                <fieldset class="form-group text-right">
+                    <input type="submit" class="btn btn-success"
+                    value="Login">
+                    <a routerLink="/">
+                    <input type="button" class="btn btn-warning"
+                    value="Cancel"></a>
+                </fieldset>
+            </form>
+        </div>
+    </div>
+</div>
